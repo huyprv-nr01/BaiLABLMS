@@ -27,3 +27,16 @@
 * **Chính sách bảo mật:** Trang Privacy và footer thông tin sinh viên.
 
 ## Cấu trúc thư mục
+├── Areas/Identity/Pages/       # Giao diện & cấu hình Identity
+├── Controllers/                # Các Controller xử lý nghiệp vụ
+├── Data/                       # DbContext và cấu hình dữ liệu
+├── Extension/                  # Các lớp mở rộng (Session helper, ...)
+├── Migrations/                 # Lịch sử EF Core Migrations
+├── Models/                     # Các lớp thực thể & ViewModel
+├── Properties/                 # Cấu hình chạy ứng dụng (launchSettings)
+├── Validation/                 # Custom Validation Attributes
+├── Views/                      # Giao diện Razor Views
+├── wwwroot/                    # Tài nguyên tĩnh (CSS, JS, hình ảnh, lib)
+├── .gitignore                  # Chặn bin, obj, publish, appsettings.json, app.db
+├── 89244020125_NguyenLongHuy.csproj
+└── Program.cs                  # Điểm khởi chạy và cấu hình dịch vụ
