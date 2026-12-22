@@ -1,0 +1,162 @@
+@model IEnumerable<_89244020125_NguyenLongHuy.Models.Movie>
+
+@{
+    ViewData["Title"] = "Danh sách phim";
+    var featuredMovies = Model.OrderByDescending(m => m.Rated).Take(5).ToList();
+}
+
+@if (featuredMovies.Any())
+{
+    <div id="heroBannerCarousel"
+         class="carousel slide carousel-fade mb-4 rounded-4 overflow-hidden border border-success border-opacity-25"
+         data-bs-ride="carousel"
+         data-bs-interval="4500">
+
+        <div class="carousel-indicators">
+            @for (int i = 0; i < featuredMovies.Count; i++)
+            {
+                <button type="button"
+                        data-bs-target="#heroBannerCarousel"
+                        data-bs-slide-to="@i"
+                        class="@(i == 0 ? "active" : "")"
+                        aria-current="@(i == 0 ? "true" : "false")"
+                        aria-label="Slide @(i + 1)">
+                </button>
+            }
+        </div>
+
+        <div class="carousel-inner">
+            @for (int i = 0; i < featuredMovies.Count; i++)
+            {
+                var movie = featuredMovies[i];
+                <div class="carousel-item @(i == 0 ? "active" : "")">
+                   <div class="hero-slide-wrap">
+    <!-- Lớp nền mờ phía sau -->
+    <div class="hero-slide-bg" style="background-image: url('@movie.PicturePath');"></div>
+    <div class="hero-slide-overlay"></div>
+
+    <!-- Nội dung chính -->
+    <div class="hero-slide-inner row align-items-center g-4">
+        <div class="col-md-7 col-lg-8">
+            <span class="hero-badge mb-2">Phim nổi bật</span>
+            <h1 class="fw-bold text-white mb-2">@movie.Title</h1>
+            <div class="d-flex flex-wrap gap-2 align-items-center mb-3 small text-light opacity-75">
+                <span style="color: var(--accent-green-bright); font-weight: 600;">&#9733; @movie.Rated / 5</span>
+                <span>&bull;</span>
+                <span>@(movie.GenreObj?.Name ?? movie.Genre)</span>
+                <span>&bull;</span>
+                <span>@movie.ReleaseDate.ToString("yyyy")</span>
+            </div>
+            <p class="hero-slide-summary mb-4">@movie.Summary</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a class="btn btn-primary px-4 fw-bold" asp-action="AddToCart" asp-route-id="@movie.ID">
+                    Mua để xem &middot; @movie.Price.ToString("N0") đ
+                </a>
+                <a class="btn btn-outline-light px-4" asp-action="Details" asp-route-id="@movie.ID">
+                    Chi tiết
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-5 col-lg-4 d-none d-md-flex justify-content-end">
+            <img src="@movie.PicturePath" alt="@movie.Title" class="hero-poster-full" />
+        </div>
+    </div>
+</div>
+
+                </div>
+            }
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#heroBannerCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Trước</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#heroBannerCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Tiếp</span>
+        </button>
+    </div>
+}
+
+<div class="surface-panel mb-4">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <h2 class="fw-bold text-white mb-1">Kho Phim HUYFLIX</h2>
+            <p class="small text-muted mb-0">Chọn phim bạn yêu thích và mua để xem trực tuyến chất lượng cao.</p>
+        </div>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+            <form asp-action="Index" method="get" class="d-flex gap-2">
+                <input type="text"
+                       name="searchString"
+                       value="@Context.Request.Query["searchString"]"
+                       class="form-control search-input"
+                       placeholder="Tìm tên phim..." />
+                <button type="submit" class="btn btn-outline-primary px-3">Tìm</button>
+            </form>
+            <a asp-action="Create" class="btn btn-primary fw-semibold">+ Thêm phim</a>
+        </div>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="surface-panel text-center py-5">
+        <p class="text-muted mb-3">Chưa có bộ phim nào phù hợp.</p>
+        <a asp-action="Index" class="btn btn-outline-light-green">Xem tất cả phim</a>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4">
+        @foreach (var item in Model)
+        {
+            <div class="col">
+                <div class="movie-card h-100 d-flex flex-column">
+                    <a asp-action="Details" asp-route-id="@item.ID" class="movie-card-img-wrap d-block">
+                        <img src="@item.PicturePath"
+                             alt="@item.Title"
+                             class="movie-card-img" />
+                        <span class="movie-rating-badge">&#9733; @item.Rated</span>
+                    </a>
+
+                    <div class="p-3 d-flex flex-column flex-grow-1">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <a asp-action="Details"
+                               asp-route-id="@item.ID"
+                               class="movie-card-title text-decoration-none">
+                                @item.Title
+                            </a>
+                        </div>
+
+                        <div class="small text-muted mb-2">
+                            @(item.GenreObj?.Name ?? item.Genre) &bull; @item.ReleaseDate.ToString("yyyy")
+                        </div>
+
+                        <p class="movie-card-summary small mb-3">@item.Summary</p>
+
+                        <div class="mt-auto">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="fw-bold fs-5" style="color: var(--accent-green-bright);">
+                                    @item.Price.ToString("N0") đ
+                                </span>
+                                <a asp-action="AddToCart"
+                                   asp-route-id="@item.ID"
+                                   class="btn btn-primary btn-sm px-3 fw-semibold">
+                                    Mua để xem
+                                </a>
+                            </div>
+
+                            <div class="d-flex justify-content-between gap-2 pt-2 border-top border-success border-opacity-25 small">
+                                <a asp-action="Details" asp-route-id="@item.ID" class="card-action-link">Chi tiết</a>
+                                <a asp-action="Edit" asp-route-id="@item.ID" class="card-action-link">Sửa</a>
+                                <a asp-action="Delete" asp-route-id="@item.ID" class="card-action-link text-danger">Xóa</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+}

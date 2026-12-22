@@ -1,0 +1,64 @@
+@model _89244020125_NguyenLongHuy.Models.Movie
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="surface-panel">
+    <h2 class="fw-bold mb-3 pb-2" style="border-bottom: 2px solid var(--accent-green);">
+        Nội Dung Phim
+    </h2>
+
+    <div class="row g-4 mt-1">
+        <!-- Cột trái: Poster + nút Mua để xem -->
+        <div class="col-md-4 col-lg-3 text-center">
+            <div class="rounded-3 overflow-hidden border border-success border-opacity-25 mb-3">
+                <img src="@Model.PicturePath"
+                     alt="@Model.Title"
+                     class="w-100"
+                     style="object-fit: cover; aspect-ratio: 2 / 3;" />
+            </div>
+            <a class="btn btn-primary w-100 py-2 fw-bold text-uppercase"
+               asp-action="AddToCart"
+               asp-route-id="@Model.ID">
+                MUA ĐỂ XEM
+            </a>
+        </div>
+
+        <!-- Cột phải: Thông tin phim -->
+        <div class="col-md-8 col-lg-9">
+            <h1 class="fw-bold text-white text-uppercase pb-2 mb-3"
+                style="border-bottom: 1px solid var(--border-subtle); font-size: 1.9rem;">
+                @Model.Title
+            </h1>
+
+            <div class="fs-6" style="line-height: 1.9;">
+                <p class="mb-2">
+                    <strong style="color: var(--accent-green-bright);">Thể loại:</strong>
+                    <span class="ms-2">@(Model.GenreObj?.Name ?? Model.Genre)</span>
+                </p>
+                <p class="mb-2">
+                    <strong style="color: var(--accent-green-bright);">Ngày phát hành:</strong>
+                    <span class="ms-2">@Model.ReleaseDate.ToString("dd/MM/yyyy")</span>
+                </p>
+                <p class="mb-2">
+                    <strong style="color: var(--accent-green-bright);">Đánh giá:</strong>
+                    <span class="ms-2">&#9733; @Model.Rated / 5</span>
+                </p>
+                <p class="mb-2">
+                    <strong style="color: var(--accent-green-bright);">Giá mua:</strong>
+                    <span class="ms-2 fw-bold" style="color: var(--accent-green-bright);">@Model.Price.ToString("N0") đ</span>
+                </p>
+                <p class="mb-3">
+                    <strong style="color: var(--accent-green-bright);">Tóm tắt:</strong>
+                    <span class="ms-2" style="color: #d1e3d7;">@Model.Summary</span>
+                </p>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 pt-3 mt-3" style="border-top: 1px solid var(--border-subtle);">
+                <a class="btn btn-outline-primary px-4" asp-action="Edit" asp-route-id="@Model.ID">Sửa</a>
+                <a class="btn btn-outline-light-green px-4" asp-action="Index">Quay lại</a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,61 @@
+@model _89244020125_NguyenLongHuy.Models.HoaDon
+
+@{
+    ViewBag.Title = "Giỏ hàng";
+}
+
+<div class="surface-panel">
+    <div class="section-heading">
+        <h2>Your cart</h2>
+    </div>
+
+    @if (!Model.ChiTietHoaDons.Any())
+    {
+        <div class="py-4 text-center">
+            <p class="text-muted mb-3">Giỏ hàng của bạn đang trống.</p>
+            <a class="btn btn-primary px-4" asp-action="Index">Continue shopping</a>
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table id="cartTable" class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th class="text-center">Số lượng</th>
+                        <th>Sản phẩm</th>
+                        <th class="text-end">Giá</th>
+                        <th class="text-end">Thành tiền</th>
+                        <th class="text-end"></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var hoaDonChiTiet in Model.ChiTietHoaDons)
+                    {
+                        <tr>
+                            <td class="text-center">@hoaDonChiTiet.SoLuong</td>
+                            <td class="text-start fw-semibold">@hoaDonChiTiet.MovieObj.Title</td>
+                            <td class="text-end">@hoaDonChiTiet.MovieObj.Price.ToString("N0")</td>
+                            <td class="text-end text-success fw-semibold">@((hoaDonChiTiet.SoLuong * hoaDonChiTiet.MovieObj.Price).ToString("N0"))</td>
+                            <td class="text-end">
+                                <a class="btn btn-sm btn-outline-warning" asp-action="RemoveFromCart" asp-route-maMovies="@hoaDonChiTiet.MaMovie">Remove</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3" class="text-end fw-bold">Total:</td>
+                        <td class="text-end fw-bold fs-5" style="color: var(--accent-green-bright);">@Model.TongTien.ToString("N0")</td>
+                        <td></td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center gap-3 mt-3">
+            <a class="btn btn-outline-light-green px-4" asp-action="Index">Continue shopping</a>
+            <a class="btn btn-primary px-4" asp-action="Checkout">Checkout now</a>
+        </div>
+    }
+</div>

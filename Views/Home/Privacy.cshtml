@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Chính sách bảo mật & điều khoản";
+}
+
+<div class="surface-panel">
+    <div class="pb-3 mb-4" style="border-bottom: 2px solid var(--accent-green);">
+        <span class="hero-badge mb-2">Thông tin pháp lý</span>
+        <h1 class="fw-bold text-white mb-1">Chính Sách Bảo Mật &amp; Điều Khoản Sử Dụng</h1>
+        <p class="small text-muted mb-0">Cập nhật lần cuối: tháng 12/2026 &bull; Áp dụng cho nền tảng xem phim trực tuyến HUYFLIX</p>
+    </div>
+
+    <div class="row g-4" style="color: #d1e3d7; line-height: 1.75;">
+        <div class="col-12">
+            <h5 class="fw-bold mb-2" style="color: var(--accent-green-bright);">1. Thông tin chúng tôi thu thập</h5>
+            <p class="mb-2">Khi bạn đăng ký tài khoản và mua phim trên HUYFLIX, hệ thống chỉ thu thập các thông tin cần thiết để xử lý đơn hàng và hỗ trợ trải nghiệm xem phim:</p>
+            <ul class="mb-0">
+                <li>Thông tin tài khoản: họ tên, địa chỉ email và thông tin đăng nhập đã mã hóa.</li>
+                <li>Thông tin giao dịch: danh sách phim đã mua để xem, số lượng, tổng giá trị đơn hàng và thời gian đặt hàng.</li>
+                <li>Thông tin giao nhận/xác nhận: họ tên, số điện thoại và email nhận hóa đơn điện tử khi bạn hoàn tất thanh toán.</li>
+            </ul>
+        </div>
+
+        <div class="col-12 pt-3" style="border-top: 1px solid var(--border-subtle);">
+            <h5 class="fw-bold mb-2" style="color: var(--accent-green-bright);">2. Mục đích sử dụng thông tin</h5>
+            <ul class="mb-0">
+                <li>Xác nhận đơn hàng mua phim và gửi email thông báo tự động sau khi đặt mua thành công.</li>
+                <li>Quản lý lịch sử đơn hàng và hỗ trợ người dùng khi gặp sự cố kỹ thuật hoặc thanh toán.</li>
+                <li>Cải thiện chất lượng dịch vụ, đề xuất nội dung phim phù hợp với nhu cầu người xem.</li>
+            </ul>
+        </div>
+
+        <div class="col-12 pt-3" style="border-top: 1px solid var(--border-subtle);">
+            <h5 class="fw-bold mb-2" style="color: var(--accent-green-bright);">3. Chính sách mua phim &amp; bản quyền nội dung</h5>
+            <ul class="mb-0">
+                <li>Mỗi giao dịch mua phim trên HUYFLIX cấp quyền truy cập xem trực tuyến cho mục đích cá nhân, phi thương mại.</li>
+                <li>Người dùng không được sao chép, quay màn hình, tải lậu hoặc phát tán lại nội dung phim sang nền tảng khác dưới mọi hình thức.</li>
+                <li>Trường hợp phát sinh lỗi hệ thống khiến giao dịch đã ghi nhận nhưng chưa thể truy cập phim, bạn vui lòng liên hệ hỗ trợ trong vòng 7 ngày để được kiểm tra và xử lý.</li>
+            </ul>
+        </div>
+
+        <div class="col-12 pt-3" style="border-top: 1px solid var(--border-subtle);">
+            <h5 class="fw-bold mb-2" style="color: var(--accent-green-bright);">4. Bảo mật dữ liệu &amp; Cookie / Session</h5>
+            <p class="mb-2">HUYFLIX sử dụng Session và Cookie thiết yếu nhằm duy trì trạng thái đăng nhập và lưu tạm giỏ hàng khi bạn chọn phim. Mật khẩu người dùng được bảo vệ bằng cơ chế băm (hash) của ASP.NET Identity và không ai có thể đọc được mật khẩu gốc.</p>
+            <p class="mb-0">Chúng tôi cam kết không bán, trao đổi hoặc chia sẻ thông tin cá nhân của bạn cho bên thứ ba vì mục đích thương mại.</p>
+        </div>
+
+        <div class="col-12 pt-3" style="border-top: 1px solid var(--border-subtle);">
+            <h5 class="fw-bold mb-2" style="color: var(--accent-green-bright);">5. Liên hệ hỗ trợ</h5>
+            <p class="mb-0">
+                Nếu bạn có câu hỏi về chính sách bảo mật, điều khoản sử dụng hoặc đơn hàng trên HUYFLIX, vui lòng liên hệ qua email:
+                <strong style="color: var(--accent-green-bright);">support@huyflix.vn</strong>
+            </p>
+        </div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2 pt-4 mt-4" style="border-top: 1px solid var(--border-subtle);">
+        <a asp-controller="Movies" asp-action="Index" class="btn btn-primary px-4">Quay về kho phim</a>
+    </div>
+</div>
